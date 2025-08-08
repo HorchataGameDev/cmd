@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Paĝa Titolo</title>
+    <style>
+        @font-face {
+        font-family: "PublicPixel"; /*FROM https://www.dafont.com/es/public-pixel.font*/
+        src: url(PublicPixel.ttf) format("truetype");
+    }
+    *{
+        cursor: none;
+        pointer-events: none;
+        user-select: none;
+        caret-shape: block;
+    }
+    #contenedor{
+        height: 100%;
+        width: 100%;
+    }
+    body{
+        background-color: black;
+    }
+    #screen{
+        font-family: "PublicPixel";
+        color: white;
+        width:80%;
+        max-height: 500px;
+        margin: 0px 10% 0px 10%;
+        display: flex;
+        flex-direction: column-reverse;
+        overflow: hidden;
+    }
+    #input{
+        font-family: "PublicPixel";
+        color: white;
+        width:80%;
+        height: 20px;
+        margin: 0px 10% 0px 10%;
+        padding: 10px;
+        visibility:hidden;
+    }
+    #field{
+        max-width: 78%;
+        margin-top: 5px;
+        display: inline-block;
+        text-overflow: clip;
+        max-height: 20px;
+        margin: 0px;
+        padding: 0px;
+        min-width: 20px;
+        max-width: 70%;
+        max-height: 18px;
+        overflow: hidden;
+
+          overflow: hidden;
+  white-space: nowrap;
+    }
+    #field:focus{
+        border: none;
+        outline: none;
+    }
+    </style>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+</head>
+<body>
+    <div id="contenedor">
+    <p id="screen">
+        
+    </p>
+     <div id="input">V:/sendis/nufar><p contenteditable autofocus id="field" spellcheck="false"></p></div> 
+    </div>
+</body>
+<script defer>
+    const field = document.getElementById("field");
+    const screen = document.getElementById("screen");
+    const caracteres = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz1234567890 ¿?¡!,.áéíóúÁÉÍÓÚüÜ-'%_/çÇ".split('');
+    var mensaje = 0;
+    var nombre = "";
+    var clave = "";
+    const max = caracteres.length-1;
+    var velocidad = 10;
+    var pausa = 300;
+    var inputable = false;
+
+
+ var mensajes = `kw3Úm%ég¡%eÇWBÍ%S63iÇV7Í0óIW-I!zo1só1'ÇX
+WxÉÓI0é45pEé0¡EeÇWC_%y6tzÜl3AÁEE/-ywÉÇO
+UAÍÇÇÍhóBdJZ wñ8üóé30H_ÍÓH%16ÚkAu8¡DCBgÇÇZpw4Ú1Ap7AÉ_Ú-Hyu5tÉsé43DEW/',ivÚlÍé63%K/ÚHuu5tÍÇÇVbñ¿aÇZGÓC%n61ñGzñ¿FÜWHKyénp1ÜéqíÍAÓaB3zl8wEÍÇÇNX
+6_WJE6ÉÇúpvAzñzóZÓJJué4tuEip7fCbÇaÓuvl8tÍép¡/Z_ÓZ zo9m/kvyVüÓaK8é4tzV2ñ¿V_/GÜwim1mbÇÇH
+Q7EÚHBFuéwxéA1ñ2eÍbÇaFyzzÚlÍj3ABHÓ%K82l8ÍÇÇVíd¡DZDLh%uz2jDmÍ!GÜÍFZ6sl2iDw7C|aÇZ//Z7iq3pÓpp3/Ú-ÓeÇ%toÚ1Üm1éAZÓDLuuorpÉiÍ2ÍZÜÓÓyzú8mÁpo7ÉEWMKy158iVtváÜLúfÇZ¿3-ÚlÜku¡EÍWJEíéñtéüio3DZÓJJulzÚzÍñr¿FÍçÜE%mvÚxDw¿ÉVÜçaÜ6és31Fi1éÍZCIÜwp45éÍuÍ3%ZDLÜ%w4Úoój_7EZC-H¡wxplAÍÇÇN
+aACÉiüytoÚyGmÍ¡EZÍiZ6iúqpÍu03/_ÍÓZuéx mE26¡V%HC_6loÚkÍu8.AZÍ-Z0xo8iÁp3¿ÍIcÇÇaáyuq5é%iÍ1ÍHG-OuéñtéC3rAóCÜ-ADp4Ú3/iÍyGü--CwplÚkAuÍ¿GÜFKH0éttzózpyaÇZ2sfÇÇTH
+ÍeoZÇÇéd3DB-K_xtoÚyGmÍ¡EZÍ-IusstuFm-ÇABÜEFZ6iúupDtrÍóZÍ-Z.3o92DwÍ¿ÍNBaIyéñtjÜsvéófÇt
+3I!w4ÚiBi6yFEFaA6m7pjóuÍ3/ZFFF0zú uóév¿ÍCúIHujvtéÁi1éÜüúÜZxmú0pÍt4¡bÇÇZwÓÓyévpéBw77ú__/üulúsmVy93VIHa_8n3pmE26íÁJHIÍ%ol!iV194D_ÍFZ7mx51ÁioyÉEFgÇÇwT
+UzÚwEé7¡úHÓüE1Ós9ÉÇVtvA|bÇÇZ0JZ4335éC3rAÉÜCÓH!p3ttA1Íí/ÍWMÜóéw/1aÇé*7K%EWDÜwm4x2Aé87ÍBCF*fÇÇT
+W4Úp_xy¡DEWHKyé58iFÚváVüÓaHy2z2iDéyyVÚBCK8pnpkÜÜ1AÍCWLC%n603DwÍ1ÍHÉÓC0ÍÇÇúXuÉ3qyúAÓCÜ82oÚm/é0íÍIGIÍ%px2m/1ñAEÍÁ/ü,z'péHw7AEÍÁIh31útsVt3 ÍCGFZww38mEx3¿É_ÓDJyé1pzóé63ÜCG-C!i3ÚmE2ñAGC-kCCÇÇH
+L3oÍs3AHKÓJJ?wúu3F36¡VHÓ%Hy1z
+|(bIwZRA6nued%MdjWVaDA éya jédTé5WÍtt WyZWZOTZVíPO6?W1?iWúaM?éRv0931r`;
+
+    constantFocus();
+    setTimeout(ready,28000);
+    escribir(`
+            ĉiela prokurilo Versio 1.17.179çkompatema programaro. Ĉiuj rajtoj rezervitaj.ÇÇÇÇÇÇçç
+            Neniuj problemoj trovitaj.ççççççSavanto de Ĉiuj administrado Versio 1.9.1çkompatema programaro. Ĉiuj rajtoj rezervitaj.ÇÇçç
+            Neniuj problemoj trovitaj.ççççççKontrolante konektebleconÇÇÇÇçç
+            - Adreso[000] - Pakoj senditaj = 0. Malsukcesis: malpermesita vojo. Blanka dezerto estas preter la permesilo de la uzantoÇçç
+            - Adreso[001] - Pakoj senditaj = 4. Ricevis = 0. Perdita = 4 (100% perdo).Ççç
+            - Adreso[002] - Pakoj senditaj = 3. Ricevis = 0. Perdita = 3 (100% perdo).Ççç
+            - Adreso[003] - Pakoj senditaj = 3. Ricevis = 0. Perdita = 3 (100% perdo).Ççç
+            - Adreso[004] - Pakoj senditaj = 4. Ricevis = 0. Perdita = 4 (100% perdo).Ççç
+            - Adreso[005] - Pakoj senditaj = 3. Ricevis = 0. Perdita = 3 (100% perdo).Ççç
+            - Adreso[006] - Pakoj senditaj = 3. Ricevis = 0. Perdita = 3 (100% perdo).Ççç
+            - Adreso[007] - Pakoj senditaj = 4. Ricevis = 0. Perdita = 4 (100% perdo).ÇÇÇçç
+            - Adreso[008] - Pakoj senditaj = 3. Ricevis = 3. Perdita = 0 (0% perdo).Ççç
+            - Adreso[009] - Pakoj senditaj = 3. Ricevis = 0. Perdita = 3 (100% perdo).Ççç
+            - Adreso[010] - Pakoj senditaj = 0. Malsukcesis: malpermesita vojo. Ne ĝenu min, mi jam estas sufiĉe okupata.Ççççç
+            Adreso[007] disponebla por komunikado.çç
+            Bonvolu provizi la ĉifron por aliri la komunikadan servon:çç
+            XXXXX/XXX/XXXXç
+            `);
+
+
+    function constantFocus(){
+        if(document.activeElement.id != "field"){
+            field.focus();
+        }
+        setTimeout(constantFocus,10);
+    }
+
+    window.onkeydown = function(k){
+        if(k.key=="Enter"){
+            if(inputable){
+                screen.innerHTML = screen.innerHTML+"<br><br>"+field.textContent+"<br>";
+                if(mensaje == 0){
+                    velocidad=40;
+                    pausa=500;
+
+                    clave = field.textContent;
+                    texto = decode(clave,mensajes);
+                    mensajes = texto.split("|");
+
+                    escribir(mensajes[mensaje]);
+                    if (clave!=''){
+                        mensaje++;
+                    }
+                    else{
+                        escribir('Ne estas ŝlosilo.');
+                    }
+                }
+                else if(mensaje == 1){
+                    nombre = field.textContent;
+                    if(nombre.split(" ").join("") == ""){
+                        nombre="Kvina kompatema";
+                    }
+                    escribir(nombre+mensajes[1]+nombre+mensajes[2]+nombre+".");
+                    mensaje=3;
+                }
+                else if(mensaje == 3){
+                    velocidad=5;
+                    escribir(mensajes[mensaje]);
+                    mensaje++;
+                }
+                else{
+                    console.log(mensaje);
+                    velocidad=10;
+                    escribir(decode(clave,"YZceZV¿ÉçbZ7y9VWXPé0MhnbZW(5Huksp1Vx3.V%úÚÜ?év1mÚiq¡VÍ_a-3ul1éÉmÍ3EJúaFyy6tvóé7yDJúaüyélrmD2v8AIaa2¡xo8wVy93VJÓa%u7lÚñG18yÉEa)"));
+                }
+                field.textContent = '';
+            }
+            else{
+            field.innerHTML = null;
+            }
+        }
+        if(k.key=="ArrowUp"||k.key=="ArrowDown"){
+            field.textContent = '';
+        }
+    }
+
+    function escribir(texto){
+        inputable = false;
+
+        if(texto.charAt(0)=='Ç'){
+            setTimeout(escribir,pausa,texto.slice(1));
+            return;
+        }
+        if(texto.charAt(0)=='ç'){
+            screen.innerHTML = screen.innerHTML+"<br>";
+        }
+        else{
+            screen.innerHTML = screen.innerHTML+texto.charAt(0);
+        }
+        if(texto.length <= 1){
+            screen.innerHTML = screen.innerHTML+"<br>";
+            inputable = true;
+            ready();
+
+        }
+        else{
+            setTimeout(escribir,velocidad,texto.slice(1));
+        }
+    }
+
+    function ready(){
+        document.getElementById("input").style.visibility="visible";
+    }
+
+    function encode(key,text){
+        resultado = [];
+        if(key.length<1){
+            return 'Ne estas ŝlosilo.';
+        }
+        if(text.length<1){
+            return 'Ne estas teksto.'
+        }
+        key = key.toLowerCase();
+        key = key.split('');
+        text = text.split('');
+        var i = 0;
+        for (var j =0;j<text.length;j++){
+            var existe = false;
+            for (var k=0;k<max;k++){
+                if(text[j]==caracteres[k]){
+                    my_index = (k+(key[i].charCodeAt(0)%max))%max;
+                    i++
+                    i=i%key.length
+                    resultado.push(caracteres[my_index]);
+                    existe = true;
+                    break;
+                }
+            }
+            if(!existe){
+                resultado.push(text[j]); //ignora caracteres si no existen en la secuencia
+            }
+        }
+        return resultado.join("");
+    }
+
+    function decode(key,text){
+        resultado = [];
+        if(key.length<1){
+            return 'Ne estas ŝlosilo.';
+        }
+        if(text.length<1){
+            return 'Ne estas teksto.'
+        }
+        key = key.toLowerCase();
+        key = key.split('');
+        text = text.split('');
+        var i = 0;
+        for (var j =0;j<text.length;j++){
+            var existe = false;
+            for (var k=0;k<max;k++){
+                if(text[j]==caracteres[k]){
+                    my_index = (k-(key[i].charCodeAt(0)%max))%max;
+                    if(my_index<0){
+                        my_index = max+my_index;
+                    }
+                    i++
+                    i=i%key.length
+                    resultado.push(caracteres[my_index]);
+                    existe = true;
+                    break;
+                }
+            }
+            if(!existe){
+                resultado.push(text[j]); //ignora caracteres si no existen en la secuencia
+            }
+        }
+        return resultado.join("");
+    }
+</script>
+</html>
